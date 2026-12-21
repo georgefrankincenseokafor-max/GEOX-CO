@@ -1,0 +1,951 @@
+
+/* 1. General page settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #F4F7FC;
+    color: #101B35;
+    line-height: 1.7;
+}
+
+/* 2. Reusable layout */
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section h2 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-intro {
+    color: #64748B;
+    margin-bottom: 35px;
+}
+
+/* 3. Header and navigation */
+.header {
+    background: #101B35;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #60A5FA;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #60A5FA;
+}
+
+.nav-button,
+.primary-button {
+    background: #2563EB;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+    background: #1D4ED8;
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* 4. Homepage hero */
+.hero {
+    background: #101B35;
+    color: white;
+    padding: 90px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.eyebrow {
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero .eyebrow {
+    color: #60A5FA;
+}
+
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #60A5FA;
+}
+
+.hero-description {
+    color: #DCE5F5;
+    margin-bottom: 30px;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.secondary-button {
+    border: 1px solid #93C5FD;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.secondary-button:hover {
+    background: #1E3A8A;
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* 5. About section */
+.about {
+    background: white;
+    text-align: center;
+}
+
+.about p:not(.eyebrow) {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    color: #64748B;
+}
+
+.text-link {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 6. Services section */
+.services {
+    background: #F4F7FC;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(16, 27, 53, 0.06);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* 7. Portfolio section */
+.portfolio {
+    background: white;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.portfolio-card {
+    background: #F4F7FC;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.portfolio-placeholder {
+    background: #DCE5F5;
+    min-height: 170px;
+    display: grid;
+    place-items: center;
+    color: #101B35;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.portfolio-card p {
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* 8. Contact section */
+.contact {
+    background: #F4F7FC;
+}
+
+.contact form {
+    max-width: 650px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(16, 27, 53, 0.06);
+}
+
+.contact label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: 600;
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.contact input:focus,
+.contact select:focus,
+.contact textarea:focus {
+    outline: 2px solid #2563EB;
+    border-color: #2563EB;
+}
+
+.contact form button {
+    margin-top: 20px;
+}
+
+#formMessage {
+    margin-top: 15px;
+    color: #166534;
+}
+
+/* 9. Footer */
+.footer {
+    background: #101B35;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.footer p {
+    color: #DCE5F5;
+    margin-top: 8px;
+    font-size: 14px;
+}
+/* Prevent accidental sideways scrolling on small screens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Desktop (1440px and wider) */
+@media (min-width: 1440px) {
+    .container {
+        width: min(1240px, 88%);
+    }
+
+    .section {
+        padding: 96px 0;
+    }
+}
+
+/* Tablet (up to 768px) */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 14px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .hero-image {
+        order: -1;
+    }
+
+    .service-grid,
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile (up to 390px — standard compact phone width) */
+@media (max-width: 390px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero,
+    .page-banner,
+    .section {
+        padding: 48px 0;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+
+    .service-grid,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact form {
+        padding: 18px;
+    }
+}
+
+/* 12. Multi-page active link and page banner */
+.nav-links a.active-link {
+    color: #60A5FA;
+    font-weight: 700;
+}
+
+.page-banner {
+    background: #101B35;
+    color: white;
+    padding: 65px 0;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    margin-bottom: 12px;
+}
+
+.page-banner p {
+    color: #DCE5F5;
+    max-width: 650px;
+    margin: 0 auto;
+}
+/* 13. Professional header active state & 3-column monetization footer */
+.nav-links a {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-links a.active-link {
+    color: #60A5FA;
+    font-weight: 700;
+}
+
+.nav-links a.active-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #60A5FA;
+}
+
+.footer-pro {
+    text-align: left;
+    padding: 55px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(220, 229, 245, 0.16);
+}
+
+.footer-col h3 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.footer-links {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: #DCE5F5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #60A5FA;
+}
+
+.footer-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(96, 165, 250, 0.14);
+    color: #93C5FD;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .header nav {
+        width: 100%;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+/* 14. WhatsApp, Call and Email action buttons */
+.direct-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 650px;
+    margin-bottom: 24px;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.contact-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+}
+
+.whatsapp-btn {
+    background: #15803D;
+    color: #FFFFFF;
+}
+
+.call-btn {
+    background: #101B35;
+    color: #FFFFFF;
+}
+
+.email-btn {
+    background: #2563EB;
+    color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .contact-btn {
+        width: 100%;
+    }
+}
+/* 15. Responsive Google Map, social links and rendering performance */
+.services,
+.portfolio,
+.location-social {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+}
+
+.location-social {
+    max-width: 650px;
+    margin-top: 36px;
+}
+
+.map-header h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.map-header p {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.map-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #DCE5F5;
+    box-shadow: 0 5px 20px rgba(16, 27, 53, 0.06);
+}
+
+.map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #101B35;
+    border: 1px solid #CBD5E1;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.social-link:hover {
+    border-color: #2563EB;
+    color: #2563EB;
+}
+/* 16. Task 15 enquiry form validation styles */
+.form-note {
+    font-size: 13px;
+    color: #475569;
+    background: #F4F7FC;
+    border-left: 3px solid #2563EB;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.field-error {
+    display: block;
+    color: #B91C1C;
+    font-size: 13px;
+    min-height: 18px;
+    margin-top: 4px;
+}
+
+.input-invalid {
+    border-color: #B91C1C !important;
+    background: #FEF2F2;
+}
+
+.form-success {
+    margin-top: 15px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #DCFCE7;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+}
+/* 17. Task 16 FAQ accordion styles */
+.faq-section {
+    margin-top: 64px;
+    max-width: 820px;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-item {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 14px rgba(16, 27, 53, 0.04);
+}
+
+.faq-item[open] {
+    border-color: #2563EB;
+}
+
+.faq-item summary {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #101B35;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    color: #2563EB;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    margin-top: 12px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+/* 18. Task 17 Privacy Policy and Terms page styles */
+.legal-container {
+    max-width: 820px;
+    display: grid;
+    gap: 24px;
+}
+
+.legal-notice {
+    background: #FEF3C7;
+    color: #78350F;
+    border-left: 4px solid #D97706;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.legal-card {
+    background: #FFFFFF;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(16, 27, 53, 0.06);
+}
+
+.legal-card h2 {
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.legal-card h3 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 16px;
+    color: #101B35;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+.legal-card p {
+    color: #475569;
+    font-size: 14px;
+}
+/* 19. Task 20 keyboard focus visibility and mobile tap targets */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563EB;
+    outline-offset: 2px;
+}
+
+.header a:focus-visible,
+.header button:focus-visible,
+.footer a:focus-visible {
+    outline-color: #60A5FA;
+}
+
+.menu-toggle,
+.nav-button,
+.primary-button,
+.secondary-button,
+.contact-btn,
+.social-link {
+    min-height: 44px;
+}
+
+.menu-toggle {
+    min-width: 44px;
+}
+/* 20. Interactive NGN marketplace filter bar */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.market-section {
+    margin-top: 56px;
+}
+
+.market-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #101B35;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-btn.active-filter {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.market-search {
+    min-height: 44px;
+    width: min(340px, 100%);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    font: inherit;
+    font-size: 14px;
+}
+
+.market-meta {
+    margin: 10px 0 14px;
+    font-weight: 700;
+    color: #101B35;
+    font-size: 14px;
+}
+
+/* 21. Skip link, link-styled filter pills, listing.html proof form & GEO X index blocks */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: #2563EB;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    z-index: 2000;
+}
+
+.skip-link:focus {
+    left: 12px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+#geoxSearchForm input,
+#geoxSearchForm select {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: 1px solid #93C5FD;
+    font: inherit;
+    background: #FFFFFF;
+    color: #101B35;
+}
+
+.proof-form,
+#geoxAuthForm {
+    max-width: 650px;
+}
+
+.proof-form label,
+#geoxAuthForm label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: 600;
+}
+
+.proof-form input,
+.proof-form select,
+.proof-form textarea,
+#geoxAuthForm input,
+#geoxAuthForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    font: inherit;
+    background: #FFFFFF;
+    color: #101B35;
+}
+
+#geoxAuthForm button {
+    margin-top: 20px;
+}

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+geox.db
+geox.db-wal
+geox.db-shm
+*.log
+.DS_Store
