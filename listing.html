@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Listings &amp; Micro-Tasks | GEOX CO.</title>
+    <meta name="description" content="Browse fixed-price gigs, milestone contracts, proof-based micro-tasks, and templated job roles priced in Nigerian Naira (₦).">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101B35'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='%2360A5FA' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">GEOX <span>CO.</span></a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="navLinks"
+                aria-label="Open navigation menu"
+            >☰</button>
+
+            <nav aria-label="Primary navigation">
+                <ul id="navLinks" class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html" class="active-link" aria-current="page">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="contact.html" class="nav-button">Post a Job / Gig</a>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container">
+            <p class="eyebrow" id="listingEyebrow">NGN MARKETPLACE</p>
+            <h1 id="listingTitle">Gigs, Milestones, Micro-Tasks &amp; Jobs</h1>
+            <p id="listingSubtitle">Select a category below or submit proof of completion on an open micro-task.</p>
+        </div>
+    </section>
+
+    <main id="mainContent" class="section services">
+        <div class="container">
+            <div class="filter-bar" role="group" aria-label="Switch category">
+                <a class="filter-btn" data-cat="all" href="listing.html?type=all">All</a>
+                <a class="filter-btn" data-cat="gig" href="listing.html?type=gig">Fixed Gig</a>
+                <a class="filter-btn" data-cat="milestone" href="listing.html?type=milestone">Milestone</a>
+                <a class="filter-btn" data-cat="task" href="listing.html?type=task">Micro-Task</a>
+                <a class="filter-btn" data-cat="job" href="listing.html?type=job">Job Role</a>
+            </div>
+
+            <div id="categoryGrid" class="service-grid" style="margin-top: 24px;"></div>
+
+            <section class="legal-card" style="margin-top: 40px;" aria-labelledby="proofHeading">
+                <h2 id="proofHeading">Submit Micro-Task Proof</h2>
+                <form id="proofForm" class="proof-form">
+                    <label for="taskSelect">Choose Task</label>
+                    <select id="taskSelect" required></select>
+
+                    <label for="workerName">Your Name or Handle</label>
+                    <input type="text" id="workerName" placeholder="e.g. @ada_dev" required>
+
+                    <label for="proofUrl">Proof Link (Live URL or Screenshot Link)</label>
+                    <input type="url" id="proofUrl" placeholder="https://example.com" required>
+
+                    <label for="proofNotes">Completion Notes</label>
+                    <textarea id="proofNotes" rows="3" placeholder="Explain briefly what you verified..." required></textarea>
+
+                    <button type="submit" class="primary-button" style="margin-top: 14px;">Submit Proof for Review</button>
+                    <p id="proofStatus" role="status" aria-live="polite" style="margin-top: 12px;"></p>
+                </form>
+
+                <h3 style="margin-top: 24px;">Recent Proof Submissions</h3>
+                <ul id="submissionList" class="footer-links" style="color: #101B35; margin-top: 10px;"></ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer footer-pro">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo">GEOX <span>CO.</span></a>
+                <p>
+                    Digital services, templated job postings, and verified talent
+                    profiles built for Nigeria.
+                </p>
+                <p class="footer-badge">Isolo Way, Lagos State · Currency: NGN (₦)</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Platform</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Digital Gigs &amp; Tasks</a></li>
+                    <li><a href="gallery.html">Portfolio Showcase</a></li>
+                    <li><a href="contact.html">Featured Listings (₦)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About GEOX CO.</a></li>
+                    <li><a href="contact.html">Hire or Request Quote</a></li>
+                    <li><a href="privacy.html">Privacy Policy &amp; Terms</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 GEOX CO. Demonstration project. Payments in NGN (₦) are planned, not active.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
