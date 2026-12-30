@@ -949,3 +949,41 @@ textarea:focus-visible {
 #geoxAuthForm button {
     margin-top: 20px;
 }
+.map-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    border-radius: 12px;
+    background: #f4f6f8;
+    border: 1px solid #e2e8f0;
+}
+
+.map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.map-btn:hover {
+    background: #115e59;
+    transform: translateY(-1px);
+}
+
+.map-btn:focus-visible {
+    outline: 3px solid #5eead4;
+    outline-offset: 2px;
+}
+
+.map-btn:active {
+    transform: translateY(0);
+}
