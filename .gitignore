@@ -7,3 +7,5 @@ geox.db-wal
 geox.db-shm
 *.log
 .DS_Store
+
+GEOX-CO/
